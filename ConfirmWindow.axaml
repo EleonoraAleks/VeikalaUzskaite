@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="VeikalaUzskaite.ConfirmWindow"
+        Title="Apstiprinājums"
+        Width="420" Height="170"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+    <StackPanel Margin="20" Spacing="20">
+        <TextBlock x:Name="MessageText" TextWrapping="Wrap" FontSize="15" />
+
+        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+            <Button Content="Jā" Click="Yes_Click" />
+            <Button Content="Nē" Click="No_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>

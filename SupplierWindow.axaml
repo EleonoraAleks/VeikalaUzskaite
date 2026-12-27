@@ -1,0 +1,41 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="VeikalaUzskaite.SupplierWindow"
+        Title="Piegādātāji"
+        Width="700" Height="520"
+        WindowStartupLocation="CenterOwner">
+
+    <DockPanel Margin="15">
+        <TextBlock x:Name="MessageText" DockPanel.Dock="Top" Foreground="Red"
+                   TextWrapping="Wrap" Margin="0,0,0,10" />
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="130,*" RowDefinitions="Auto,Auto,Auto"
+              RowSpacing="10" Margin="0,0,0,10">
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Nosaukums" VerticalAlignment="Center" />
+            <TextBox Grid.Row="0" Grid.Column="1" x:Name="NameBox" />
+
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Tālrunis" VerticalAlignment="Center" />
+            <TextBox Grid.Row="1" Grid.Column="1" x:Name="PhoneBox" />
+
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="E-pasts" VerticalAlignment="Center" />
+            <TextBox Grid.Row="2" Grid.Column="1" x:Name="EmailBox" />
+        </Grid>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+            <Button Content="Pievienot" Click="Add_Click" />
+            <Button Content="Saglabāt izmaiņas" Click="Save_Click" />
+            <Button Content="Dzēst" Click="Delete_Click" />
+        </StackPanel>
+        <DataGrid x:Name="SuppliersGrid"
+                  x:CompileBindings="False"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  GridLinesVisibility="All"
+                  SelectionChanged="SuppliersGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" />
+                <DataGridTextColumn Header="Nosaukums" Binding="{Binding Name}" Width="200" />
+                <DataGridTextColumn Header="Tālrunis" Binding="{Binding Phone}" Width="150" />
+                <DataGridTextColumn Header="E-pasts" Binding="{Binding Email}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

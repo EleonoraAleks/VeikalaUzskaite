@@ -1,0 +1,89 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="VeikalaUzskaite.MainWindow"
+        Title="Preču uzskaites sistēma"
+        Width="1400" Height="650">
+
+    <DockPanel Margin="15,30,15,10">
+        <TextBlock x:Name="InfoText" DockPanel.Dock="Bottom" Margin="0,8,0,0"
+                   FontSize="16" Text="Preču saraksts" />
+
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,5,0,0">
+            <Border Background="Red" Width="16" Height="16" />
+            <TextBlock Text="Derīguma termiņš beidzies" VerticalAlignment="Center" Margin="0,0,15,0" />
+
+            <Border Background="Orange" Width="16" Height="16" />
+            <TextBlock Text="Termiņš beidzas 7 dienu laikā" VerticalAlignment="Center" Margin="0,0,15,0" />
+
+            <Border Background="Yellow" Width="16" Height="16" />
+            <TextBlock Text="Zems atlikums" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12" Spacing="0">
+            <WrapPanel Orientation="Horizontal" ItemSpacing="10" LineSpacing="8">
+                <Button x:Name="AddButton" Content="Pievienot preci" Click="Add_Click" />
+                <Button x:Name="EditButton" Content="Labot izvēlēto" Click="Edit_Click" />
+                <Button x:Name="DeleteButton" Content="Dzēst izvēlēto" Click="Delete_Click" />
+                <Button x:Name="DeleteZeroButton" Content="Dzēst preces ar nulles atlikumu" Click="DeleteZero_Click" />
+                <Button x:Name="DeleteExpiredButton" Content="Dzēst preces ar beigušos termiņu" Click="DeleteExpired_Click" />
+                <Button x:Name="CategoriesButton" Content="Kategorijas" Click="Categories_Click" />
+                <Button x:Name="SuppliersButton" Content="Piegādātāji" Click="Suppliers_Click" />
+                <Button Content="Aprēķināt statistiku" Click="Stats_Click" />
+                <Button Content="Notīrīt filtrus" Click="ClearFilters_Click" />
+            </WrapPanel>
+
+            <TextBlock x:Name="StatsText" Margin="0,8,0,0" />
+        </StackPanel>
+
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10" Spacing="8">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBox x:Name="SearchBox" Width="220"
+                         PlaceholderText="Meklēt pēc nosaukuma..."
+                         TextChanged="SearchBox_TextChanged" />
+                <ComboBox x:Name="CategoryFilter" Width="200"
+                          SelectionChanged="Filter_SelectionChanged" />
+                <ComboBox x:Name="SupplierFilter" Width="200"
+                          SelectionChanged="Filter_SelectionChanged" />
+                <ComboBox x:Name="SortBox" Width="190" SelectionChanged="Filter_SelectionChanged">
+                    <ComboBoxItem Content="Kārtot pēc: ID" />
+                    <ComboBoxItem Content="Kārtot pēc: nosaukuma" />
+                    <ComboBoxItem Content="Kārtot pēc: cenas" />
+                    <ComboBoxItem Content="Kārtot pēc: daudzuma" />
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Cena no:" VerticalAlignment="Center" />
+                <TextBox x:Name="MinPriceBox" Width="90" TextChanged="SearchBox_TextChanged" />
+                <TextBlock Text="līdz:" VerticalAlignment="Center" />
+                <TextBox x:Name="MaxPriceBox" Width="90" TextChanged="SearchBox_TextChanged" />
+                <CheckBox x:Name="ExpiringCheck" Content="Termiņš drīz beigsies vai beidzies"
+                          Click="CheckBox_Click" />
+                <CheckBox x:Name="LowStockCheck" Content="Atlikums zem minimuma"
+                          Click="CheckBox_Click" />
+                <CheckBox x:Name="DescCheck" Content="Dilstoši" Click="CheckBox_Click" />
+            </StackPanel>
+        </StackPanel>
+
+        <DataGrid x:Name="ProductsGrid"
+                  x:CompileBindings="False"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  GridLinesVisibility="All"
+                  LoadingRow="ProductsGrid_LoadingRow">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" />
+                <DataGridTextColumn Header="Nosaukums" Binding="{Binding Name}" Width="220" />
+                <DataGridTextColumn Header="Kategorija" Binding="{Binding CategoryName}" />
+                <DataGridTextColumn Header="Piegādātājs" Binding="{Binding SupplierName}" />
+                <DataGridTextColumn Header="Cena" Binding="{Binding Price, StringFormat=F2}" />
+                <DataGridTextColumn Header="Atlaide %" Binding="{Binding Discount}" />
+                <DataGridTextColumn Header="Cena ar atlaidi" Binding="{Binding FinalPrice, StringFormat=F2}" />
+                <DataGridTextColumn Header="Daudzums" Binding="{Binding Quantity}" />
+                <DataGridTextColumn Header="Min. atlikums" Binding="{Binding MinQuantity}" />
+                <DataGridTextColumn Header="Derīgs līdz" Binding="{Binding ExpiryDate, StringFormat=dd.MM.yyyy}" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+
+</Window>

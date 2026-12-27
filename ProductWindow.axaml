@@ -1,0 +1,50 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="VeikalaUzskaite.ProductWindow"
+        Title="Prece"
+        Width="520" Height="560"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+    <StackPanel Margin="20" Spacing="12">
+
+        <Grid ColumnDefinitions="170,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
+
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Nosaukums" VerticalAlignment="Center" />
+            <TextBox Grid.Row="0" Grid.Column="1" x:Name="NameBox" />
+
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Kategorija" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="1" Grid.Column="1" x:Name="CategoryBox" HorizontalAlignment="Stretch" />
+
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Piegādātājs" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="2" Grid.Column="1" x:Name="SupplierBox" HorizontalAlignment="Stretch" />
+
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Iepirkuma cena" VerticalAlignment="Center" />
+            <TextBox Grid.Row="3" Grid.Column="1" x:Name="PurchasePriceBox" />
+
+            <TextBlock Grid.Row="4" Grid.Column="0" Text="Pārdošanas cena" VerticalAlignment="Center" />
+            <TextBox Grid.Row="4" Grid.Column="1" x:Name="PriceBox" />
+
+            <TextBlock Grid.Row="5" Grid.Column="0" Text="Daudzums" VerticalAlignment="Center" />
+            <TextBox Grid.Row="5" Grid.Column="1" x:Name="QuantityBox" />
+
+            <TextBlock Grid.Row="6" Grid.Column="0" Text="Minimālais atlikums" VerticalAlignment="Center" />
+            <TextBox Grid.Row="6" Grid.Column="1" x:Name="MinQuantityBox" />
+
+            <TextBlock Grid.Row="7" Grid.Column="0" Text="Atlaide (%)" VerticalAlignment="Center" />
+            <TextBox Grid.Row="7" Grid.Column="1" x:Name="DiscountBox" />
+
+            <TextBlock Grid.Row="8" Grid.Column="0" Text="Derīguma termiņš" VerticalAlignment="Center" />
+            <TextBox Grid.Row="8" Grid.Column="1" x:Name="ExpiryBox"
+                     PlaceholderText="dd.MM.gggg (var būt tukšs)" />
+        </Grid>
+
+        <TextBlock x:Name="ErrorText" Foreground="Red" TextWrapping="Wrap" />
+
+        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+            <Button Content="Saglabāt" Click="Save_Click" />
+            <Button Content="Atcelt" Click="Cancel_Click" />
+        </StackPanel>
+
+    </StackPanel>
+</Window>

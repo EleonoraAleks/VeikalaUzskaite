@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="VeikalaUzskaite.CategoryWindow"
+        Title="Kategorijas"
+        Width="600" Height="500"
+        WindowStartupLocation="CenterOwner">
+
+    <DockPanel Margin="15">
+        <TextBlock x:Name="MessageText" DockPanel.Dock="Top" Foreground="Red"
+                   TextWrapping="Wrap" Margin="0,0,0,10" />
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="130,*" RowDefinitions="Auto,Auto"
+              RowSpacing="10" Margin="0,0,0,10">
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Nosaukums" VerticalAlignment="Center" />
+            <TextBox Grid.Row="0" Grid.Column="1" x:Name="NameBox" />
+
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Apraksts" VerticalAlignment="Center" />
+            <TextBox Grid.Row="1" Grid.Column="1" x:Name="DescriptionBox" />
+        </Grid>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+            <Button Content="Pievienot" Click="Add_Click" />
+            <Button Content="Saglabāt izmaiņas" Click="Save_Click" />
+            <Button Content="Dzēst" Click="Delete_Click" />
+        </StackPanel>
+        <DataGrid x:Name="CategoriesGrid"
+                  x:CompileBindings="False"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  GridLinesVisibility="All"
+                  SelectionChanged="CategoriesGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" />
+                <DataGridTextColumn Header="Nosaukums" Binding="{Binding Name}" Width="200" />
+                <DataGridTextColumn Header="Apraksts" Binding="{Binding Description}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>
