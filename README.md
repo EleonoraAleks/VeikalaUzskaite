@@ -38,6 +38,14 @@ git clone https://github.com/EleonoraAleks/VeikalaUzskaite.git
 cd VeikalaUzskaite
 dotnet run
 
+## Testi
+
+Vienībtesti (NUnit) atrodas mapē Tests. Palaišana:
+
+dotnet test Tests
+
+Kopā ir 24 testi.
+
 
 ## Pieteikšanās
 
